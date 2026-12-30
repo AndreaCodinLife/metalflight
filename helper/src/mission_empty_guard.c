@@ -11,6 +11,8 @@
 static const BYTE getter_bytes[]={0x48,0x8b,0x41,0x20,0x48,0x85,0xc0,0x75,0x04,0x48,0x8b,0x41,0x10,0xc3};
 static const BYTE game_caller[]={0x49,0x8b,0xcc,0xe8,0xdc,0x0c,0xbb,0xff,0x48,0x8d,0x50,0x10,0x48,0x8d,0x8d,0xa0,0x08,0x00,0x00,0xe8,0xfc,0xd9,0x90,0xff};
 static const BYTE game_cleanup[]={0x33,0xd2,0x48,0x8d,0x4d,0xf0,0xe8,0x58,0x48,0x00,0x00,0x90,0xb8,0x06,0x00,0x00,0x00};
+static const BYTE game_caller_1937[]={0x49,0x8b,0xcc,0xe8,0xdc,0xff,0xba,0xff,0x48,0x8d,0x50,0x10,0x48,0x8d,0x8d,0xa0,0x08,0x00,0x00,0xe8,0xec,0xaa,0x90,0xff};
+_Static_assert(sizeof(game_caller_1937)==sizeof(game_caller),"mission preimage length");
 static volatile LONG guard_state;
 static volatile LONG64 *guard_count;
 static BOOL guard_flag(const char *name) {
@@ -113,11 +115,12 @@ static DWORD WINAPI game_worker(void *unused) {
  BYTE *base=(BYTE *)GetModuleHandleW(NULL);LONG state=-30;
  unsigned build=game_current_build();
  if(!build){InterlockedExchange(&guard_state,-32);return 0;}
+ const BYTE *game_caller_preimage=build==GAME_BUILD_1937?game_caller_1937:game_caller;
  for(unsigned i=0;i<1800;i++) {
   if(code_matches(base+game_rva_for_build(build,0x4714510),getter_bytes,sizeof(getter_bytes),TRUE) &&
-     code_matches(base+game_rva_for_build(build,0x4b6382c),game_caller,sizeof(game_caller),TRUE) &&
+     code_matches(base+game_rva_for_build(build,0x4b6382c),game_caller_preimage,sizeof(game_caller),TRUE) &&
      code_matches(base+game_rva_for_build(build,0x4b6384d),game_cleanup,sizeof(game_cleanup),TRUE)) {
-   state=install_guard(base+game_rva_for_build(build,0x4714510),base+game_rva_for_build(build,0x4b6382c),sizeof(game_caller),game_caller,
+   state=install_guard(base+game_rva_for_build(build,0x4714510),base+game_rva_for_build(build,0x4b6382c),sizeof(game_caller),game_caller_preimage,
      base+game_rva_for_build(build,0x4b63834),base+game_rva_for_build(build,0x4b6384d),sizeof(game_cleanup),game_cleanup,TRUE);break;
   }
   Sleep(100);

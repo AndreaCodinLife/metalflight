@@ -98,7 +98,8 @@ static DWORD WINAPI worker(void *unused)
     if(!result)
     {
         BYTE *base=(BYTE*)GetModuleHandleA(NULL);
-        BYTE *entry=owned?(BYTE*)(void*)GetProcAddress(GetModuleHandleA(NULL),"owned_home_target"):base?base+HOME_ENTRY_RVA:NULL;
+        DWORD home_rva=game_rva_for_build(build,HOME_ENTRY_RVA);
+        BYTE *entry=owned?(BYTE*)(void*)GetProcAddress(GetModuleHandleA(NULL),"owned_home_target"):base&&home_rva?base+home_rva:NULL;
         result=10;
         while(entry && GetTickCount64()-began<120000)
         {
@@ -114,7 +115,7 @@ static DWORD WINAPI worker(void *unused)
         }
         int unwind=result?-1:home_entry_unwind_check(&home);if(!result)result=unwind;
         snprintf(text,sizeof(text),"catalog-home home prepared rva=%x result=%d unwind=%d stores=3 pushes=4 span=%lu match=%lu\n",
-            HOME_ENTRY_RVA,result,unwind,home.span,home.match_length);note(log,text);
+            (unsigned)home_rva,result,unwind,home.span,home.match_length);note(log,text);
     }
     if(!result)for(unsigned i=0;i<CATALOG_COUNT;i++)
     {

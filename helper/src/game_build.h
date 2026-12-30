@@ -3,11 +3,12 @@
 #include <windows.h>
 /* Explicit build metadata and exact preimages are independent requirements.
  * Unknown images are refused; no live code scanning or guessed displacement. */
-enum { GAME_BUILD_UNKNOWN=0, GAME_BUILD_1918=1, GAME_BUILD_1921=2, GAME_BUILD_1924=3 };
+enum { GAME_BUILD_UNKNOWN=0, GAME_BUILD_1918=1, GAME_BUILD_1921=2, GAME_BUILD_1924=3, GAME_BUILD_1937=4 };
 static inline unsigned game_build_from_metadata(DWORD timestamp,DWORD size) {
  if(timestamp==1791392914u && size==239846912u)return GAME_BUILD_1918;
  if(timestamp==1792431803u && size==239855616u)return GAME_BUILD_1921;
  if(timestamp==1793640088u && size==239855104u)return GAME_BUILD_1924;
+ if(timestamp==1797249902u && size==240400896u)return GAME_BUILD_1937;
  return GAME_BUILD_UNKNOWN;
 }
 static inline unsigned game_current_build(void) {
@@ -19,7 +20,24 @@ static inline unsigned game_current_build(void) {
  return game_build_from_metadata(nt->FileHeader.TimeDateStamp,nt->OptionalHeader.SizeOfImage);
 }
 static inline DWORD game_rva_for_build(unsigned build,DWORD rva) {
- if(build!=GAME_BUILD_1918 && build!=GAME_BUILD_1921 && build!=GAME_BUILD_1924)return 0;
+ if(build!=GAME_BUILD_1918 && build!=GAME_BUILD_1921 && build!=GAME_BUILD_1924 && build!=GAME_BUILD_1937)return 0;
+ if(build==GAME_BUILD_1937)switch(rva) {
+  /* Every game consumer is listed for this build. Installer preimage
+   * and unwind validation still run at the translated locations. */
+  case 0x3264f0u:return 0x329550u;
+  case 0x30a0075u:return 0x30c84b5u;
+  case 0x473887au:return 0x476993au;
+  case 0x253c015u:return 0x2563b25u;
+  case 0x31c9f0u:return 0x31fa50u;
+  case 0x5dd280u:return 0x5ebf70u;
+  case 0x30a2660u:return 0x30caaa0u;
+  case 0x4107cb0u:return 0x41343c1u;
+  case 0x4714510u:return 0x4745420u;
+  case 0x4b6382cu:return 0x4b9543cu;
+  case 0x4b6384du:return 0x4b9545du;
+  case 0x4b63834u:return 0x4b95444u;
+  default:return 0;
+ }
  if(build==GAME_BUILD_1924)switch(rva) {
   /* Candidate 1.9.24 locations matched from 1.9.21 PE unwind records.
    * Ten adjacent function records on each side match for every relocated
