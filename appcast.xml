@@ -5,37 +5,35 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>MetalFlight</title>
         <item>
             <title>0.1.9</title>
-            <pubDate>Fri, 20 Nov 2026 22:22:18 +0100</pubDate>
-            <sparkle:fullReleaseNotesLink>https://github.com/AndreaCodinLife/metalflight/releases/tag/v0.1.9-beta.8</sparkle:fullReleaseNotesLink>
+            <pubDate>Wed, 30 Dec 2026 12:39:32 +0100</pubDate>
+            <link>https://github.com/AndreaCodinLife/metalflight</link>
             <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>0.1.9b8</sparkle:version>
+            <sparkle:version>0.1.9b10</sparkle:version>
             <sparkle:shortVersionString>0.1.9</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[MetalFlight 0.1.9 Beta 8 is an app update for the Preview channel.
+            <description sparkle:format="markdown"><![CDATA[MetalFlight **0.1.9 Beta 10** adds compatibility with **Microsoft Flight Simulator 2024 Sim Update 7.4 (1.9.37.0)** on Steam, BuildID `27379955`. The updated runtime is **`2026.12.30-dev13-preview1`**.
 
-### Honeycomb flight controls
+### Install on Preview
 
-Connect the Alpha yoke and Bravo throttle before pressing **Play**. MetalFlight now configures Wine to use raw HID for Honeycomb devices, which helps the simulator see their individual axes and buttons. MetalFlight refreshes its Windows environment the first time it applies the setting. If Steam was already running and you previously configured Honeycomb support by hand, close the simulator, choose **Stop everything**, then press **Play** again. Use **Controllers… → Check Wine** to check each device.
+1. In MetalFlight, choose **Settings → Updates → Preview**. Use **Check for Application Updates…** to install the new app.
+2. In MetalFlight's **Runtime** section, click **Update** and wait for `2026.12.30-dev13-preview1` to install.
+3. Update the simulator in Steam, then start it with MetalFlight's **Play** button.
 
-The new setting loaded in an isolated Wine prefix. Physical Alpha, Bravo and Charlie input in MSFS still needs confirmation. See [issue #12](https://github.com/AndreaCodinLife/metalflight/issues/12).
+MetalFlight installs the app and runtime separately. The runtime keeps the earlier supported Steam builds and checks the exact executable hash before launching. Wine, Mullion and the D3DMetal integration are carried forward from Beta 8. This release's live test used Mullion.
 
-### Microsoft security-key prompt
+### Validation and known limits
 
-**Sign-in help** beside **Play** explains how to locate a prompt hidden behind the simulator. MSFS keeps its window above other windows, which prevents MetalFlight from reliably bringing the prompt forward. Press **Control–Up Arrow** to open Mission Control and look for the prompt. If the simulator is full screen, check the desktop in the Spaces bar. To switch methods, click **Cancel** in the security-key prompt, then select another available method on Microsoft's sign-in screen.
+The maintainer completed a flight after starting the new Steam build through MetalFlight. All 28 startup patches and the mission guard installed in that run. The first launch held at 15% during package activation. The successful retry followed a rebuild of the streamed-package cache in the test environment. That observation leaves the cause of the initial stall open.
 
-The help was verified in the packaged app. The live Microsoft security-key flow still needs confirmation. See [issue #11](https://github.com/AndreaCodinLife/metalflight/issues/11).
+The helper passed 42 owned controls and the app passed 30 tests, including the packaged runtime install, reinstall, rollback and roll-forward check. Repeated launches, long flights, D3DMetal on this simulator build and a full interactive Sparkle update between app versions remain unverified. Rosetta startup failures remain possible.
 
-### Installation
-
-Select **Preview** under **Settings → Updates**, then choose **Check for Application Updates…**. For a manual install, extract the ZIP and move the app to Applications. The app is ad-hoc signed and has no Apple notarization. The full interactive updater transition remains unverified.
-
-App and runtime updates are separate. Beta 8 uses the same runtime as Beta 7, `2026.11.12-dev12-preview2-d3dmetal1`. If you already have it installed, the app update is sufficient. Mullion is the default renderer. The experimental D3DMetal option and the existing startup and flight limitations carry forward from [Beta 7](https://github.com/AndreaCodinLife/metalflight/releases/tag/v0.1.9-beta.7).
+The app is ad-hoc signed. The Preview feed and app ZIP carry Sparkle signatures. Apple notarization is absent. This is a Preview prerelease.
 ]]></description>
-            <enclosure url="https://github.com/AndreaCodinLife/metalflight/releases/download/v0.1.9-beta.8/MetalFlight-0.1.9-beta.8.zip" length="3105507" type="application/octet-stream" sparkle:edSignature="VAwIrfJ7P+ITREnVtRpxwy1AB9l01ErXIHXGRx/dRQww4SkNfi1NneWhmX5K4xoj1RBosw2xMMTT5cmdC+AGCQ=="></enclosure>
+            <enclosure url="https://github.com/AndreaCodinLife/metalflight/releases/download/v0.1.9-beta.10/MetalFlight-0.1.9-beta.10.zip" length="3106119" type="application/octet-stream" sparkle:edSignature="g65w22eyNtyV3R4XdiwaGzXuXLnhO2jn/1cU0EnB1Er+fst5SVFW/5UIsepupRjIJzzvxQuHfxlkwrc//znVCA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: z5l+alxxjHWVJdnWTakzYs0GwDaOd0TR4JjhikrUBgWgbc2Rp3esRsbjy1HRB9Cm8EOQtTO8CR0+t/l+b8bFCw==
-length: 3656
+edSignature: loFclnEt0jCPNtqCkLb1Pe0y+mGoZXhC/s8vL6icdjYWP/Szzl5P6+6BoPSbZhsgaElKawSMxO5yvT/rsfHXDg==
+length: 3071
 -->
