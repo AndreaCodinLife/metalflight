@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "purpose": "Reviewed public source inventory for MetalFlight 0.1.9 Beta 8. Excludes this manifest.",
+  "purpose": "Reviewed public source inventory for MSFS 2024 1.9.37 compatibility based on MetalFlight 0.1.9 Beta 8. Excludes this manifest.",
   "corresponding_runtime_sources": {
     "schema": 1,
     "wine": {
@@ -61,7 +61,7 @@
     },
     "helper": {
       "repository": "https://github.com/AndreaCodinLife/metalflight",
-      "commit": "2adce3934c7de3c97453104f5f46babd90e5d9c8",
+      "commit": "8b359a1d8abd5394ccb22d5afd2b37edbfee3374",
       "path": "helper"
     },
     "d3dmetal_shim": {
@@ -365,13 +365,13 @@
       "group": "helper"
     },
     "helper/src/catalog_home_helper.c": {
-      "sha256": "0d40ee20200d98defec4da5ebddaee16b5a6a2d70abc6c864d3364ca5e1414e8",
-      "size": 13834,
+      "sha256": "4e1f24527b79b1e22c058b8fa1db3cf64089318a100761d1af41863c2ecac512",
+      "size": 13907,
       "group": "helper"
     },
     "helper/src/game_build.h": {
-      "sha256": "f912d7f8e6faeafa357f58d210ee73b159d6930a853ab0e3fd0d768b96b20877",
-      "size": 2865,
+      "sha256": "705673b31e31d7b7fcc6e2fb858a59c79855dc9c41a9d2c1284b681e82f2bf93",
+      "size": 3622,
       "group": "helper"
     },
     "helper/src/home_entry_site.h": {
@@ -390,8 +390,8 @@
       "group": "helper"
     },
     "helper/src/mission_empty_guard.c": {
-      "sha256": "7f46d3d61feef361150b54df558745fba1f147beb8cc592f8e095b7524177129",
-      "size": 9147,
+      "sha256": "077885278c63f1df89410e9f5dd8aef4f6fbea0ad2d77743de9720f4747e6050",
+      "size": 9501,
       "group": "helper"
     },
     "helper/src/ntdll_padded_sites.h": {
@@ -520,8 +520,8 @@
       "group": "helper"
     },
     "helper/tests/game_build_metadata.c": {
-      "sha256": "7d13202a6b6dc2c4cd47f8539c360b2cb38b99931bceae11347c38101e7f2890",
-      "size": 2260,
+      "sha256": "996e217bc0ff83e5d20241b6662d2122da82374878f19b52276f27e08013c549",
+      "size": 3320,
       "group": "helper"
     },
     "helper/tests/owned_mission_guard.c": {
@@ -590,8 +590,8 @@
       "group": "runtime"
     },
     "runtime/profile.json": {
-      "sha256": "8706b99f517c43c95eb7697fcb1e3f622797dac7487429b8cce9063defa1256a",
-      "size": 8716,
+      "sha256": "7a5f406497d8188170d9fa02c002a0b61dd2f2b9c8e7577a53faf97fb85612a1",
+      "size": 8800,
       "group": "runtime"
     },
     "runtime/sources.lock.json": {
